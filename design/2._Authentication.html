@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — NaijaBiz AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3d8d3cecc83c709f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087443',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#064E3B',
+        'secondary': '#064E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAE5',
+        'on-secondary-container': '#064E3B',
+        'accent': '#22C55E',
+        'on-accent': '#064A38',
+        'background': '#F8FAFC',
+        'on-background': '#17231E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17231E',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'warning': '#F59E0B',
+        'on-warning': '#17231E',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen grid grid-cols-1 lg:grid-cols-12">
+
+  <!-- Left Brand Panel -->
+  <aside class="hidden lg:flex lg:col-span-5 bg-secondary text-on-secondary p-gutter-xl flex-col justify-between min-h-screen">
+    <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+      <span class="w-10 h-10 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">storefront</span>
+      </span>
+      <div>
+        <span class="font-headline text-title-md block" data-design-text-token="title-md">NaijaBiz AI</span>
+        <span class="font-label text-label-sm opacity-80" data-design-text-token="label-sm">Your business. Your assistant. Your control.</span>
+      </div>
+    </a>
+
+    <div class="flex flex-col gap-gutter-lg max-w-md">
+      <h1 class="font-headline text-headline-lg text-balance" data-design-text-token="headline-lg">
+        Your daily shop records, simplified to a conversation.
+      </h1>
+      <p class="font-body text-body-md opacity-90 text-pretty" data-design-text-token="body-md">
+        Trusted by Nigerian provision stores and mini-marts to track Naira sales, monitor Indomie and Peak Milk stock, and generate instant receipts.
+      </p>
+      <div class="bg-primary border border-accent rounded-md p-gutter-md">
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">&#34;Before NaijaBiz AI, I used to lose track of credit sales in my notebook. Now I just tell the assistant in Pidgin and confirm.&#34;</p>
+        <p class="font-label text-label-sm mt-gutter-sm opacity-90" data-design-text-token="label-sm">— Bashir Abdullahi, Bashir Provision Store, Yaba</p>
+      </div>
+    </div>
+
+    <p class="font-body text-body-sm opacity-75" data-design-text-token="body-sm">English &amp; Nigerian Pidgin supported · ₦ Naira Native</p>
+  </aside>
+
+  <!-- Right Auth Card -->
+  <main class="lg:col-span-7 flex items-center justify-center p-gutter-md lg:p-gutter-xl min-h-screen">
+    <div class="w-full max-w-md bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-3 gap-gutter-xs bg-surface-container p-gutter-xs rounded" role="tablist">
+        <button type="button" onclick="switchAuthTab(&#39;signin&#39;)" id="tab-signin" role="tab" aria-selected="true" class="py-gutter-xs px-gutter-sm rounded bg-surface text-on-surface shadow-sm font-label text-label-sm sm:text-label-md">Sign In</button>
+        <button type="button" onclick="switchAuthTab(&#39;signup&#39;)" id="tab-signup" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-sm rounded text-on-surface hover:bg-surface font-label text-label-sm sm:text-label-md">Create Account</button>
+        <button type="button" onclick="switchAuthTab(&#39;forgot&#39;)" id="tab-forgot" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-sm rounded text-on-surface hover:bg-surface font-label text-label-sm sm:text-label-md">Forgot Password</button>
+      </div>
+
+      <!-- Sign In Panel -->
+      <form id="panel-signin" class="flex flex-col gap-gutter-md" action="../dashboard/MainDashboard.html">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome back</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Sign in to manage your store and talk to NaijaBiz AI.</p>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</span>
+          <input type="email" value="bashir@bashirstore.ng" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+            <button type="button" onclick="switchAuthTab(&#39;forgot&#39;)" class="font-label text-label-sm text-primary hover:underline">Forgot password?</button>
+          </div>
+          <input type="password" value="••••••••••••" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg mt-gutter-xs">
+          <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+        </button>
+      </form>
+
+      <!-- Create Account Panel -->
+      <form id="panel-signup" class="flex flex-col gap-gutter-md" action="../onboarding/BusinessOnboarding.html" hidden>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create your free account</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Set up your shop in under 2 minutes.</p>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full name</span>
+          <input type="text" placeholder="e.g. Bashir Abdullahi" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Business name</span>
+          <input type="text" placeholder="e.g. Bashir Provision Store" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</span>
+            <input type="email" placeholder="you@shop.ng" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone number</span>
+            <input type="tel" placeholder="+234 803 456 7890" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+          <input type="password" placeholder="At least 8 characters" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg mt-gutter-xs">
+          <span data-design-text-token="label-lg">Create Business Account</span>
+        </button>
+      </form>
+
+      <!-- Forgot Password Panel -->
+      <form id="panel-forgot" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); document.getElementById(&#39;reset-sent&#39;).hidden = false;" hidden>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reset your password</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Enter your registered email or phone number and we will send a recovery link.</p>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email address</span>
+          <input type="email" placeholder="bashir@bashirstore.ng" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg">
+          <span data-design-text-token="label-lg">Send Reset Link</span>
+        </button>
+
+        <div id="reset-sent" hidden class="bg-success-container text-on-success-container rounded p-gutter-md font-body text-body-sm">
+          Recovery link sent. Check your inbox or SMS.
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    function switchAuthTab(tab) {
+      ['signin', 'signup', 'forgot'].forEach(function(id) {
+        var panel = document.getElementById('panel-' + id);
+        var btn = document.getElementById('tab-' + id);
+        if (id === tab) {
+          panel.hidden = false;
+          btn.className = 'py-gutter-xs px-gutter-sm rounded bg-surface text-on-surface shadow-sm font-label text-label-md';
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          panel.hidden = true;
+          btn.className = 'py-gutter-xs px-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label text-label-md';
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

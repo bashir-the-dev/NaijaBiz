@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #087443;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #ECFDF5;
+  --color-on-primary-container: #064E3B;
+  --color-secondary: #064E3B;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D1FAE5;
+  --color-on-secondary-container: #064E3B;
+  --color-accent: #22C55E;
+  --color-on-accent: #064A38;
+  --color-background: #F8FAFC;
+  --color-on-background: #17231E;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #17231E;
+  --color-surface-container-low: #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-surface-container-high: #E2E8F0;
+  --color-on-surface-variant: #64748B;
+  --color-outline: #94A3B8;
+  --color-outline-variant: #E2E8F0;
+  --color-warning: #F59E0B;
+  --color-on-warning: #17231E;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #92400E;
+  --color-error: #EF4444;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #991B1B;
+  --color-success: #16A34A;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #166534;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-on-surface);
+    background-color: var(--color-background);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex] {
+    outline-color: var(--color-primary);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+    color: #17231E !important;
+  }
+  #printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    border: 1px dashed #64748B !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    padding: 24px !important;
+  }
+}

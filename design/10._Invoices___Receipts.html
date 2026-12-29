@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoices &amp; Receipts — NaijaBiz AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3d8d3cecc83c709f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087443',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#064E3B',
+        'secondary': '#064E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAE5',
+        'on-secondary-container': '#064E3B',
+        'accent': '#22C55E',
+        'on-accent': '#064A38',
+        'background': '#F8FAFC',
+        'on-background': '#17231E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17231E',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'warning': '#F59E0B',
+        'on-warning': '#17231E',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex">
+
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col bg-surface border-r border-outline-variant min-h-screen shrink-0 justify-between">
+    <div class="p-gutter-md flex flex-col gap-gutter-lg">
+      <a href="../dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md">storefront</span></span>
+        <div class="min-w-0">
+          <span class="font-headline text-title-md text-on-surface block">NaijaBiz AI</span>
+          <span class="font-label text-label-sm text-on-surface-variant block">Your business. Your control.</span>
+        </div>
+      </a>
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Sidebar navigation">
+        <a href="../dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Overview</span></a>
+        <a href="../ai-assistant/AIAssistant.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">smart_toy</span><span>AI Assistant</span></a>
+        <a href="../sales/SalesTransactions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">receipt_long</span><span>Sales &amp; Transactions</span></a>
+        <a href="../inventory/ProductsInventory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">inventory_2</span><span>Products &amp; Inventory</span></a>
+        <a href="../expenses/ExpensesManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">payments</span><span>Expenses</span></a>
+        <a href="../customers/CustomersOrders.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">group</span><span>Customers &amp; Orders</span></a>
+        <a href="../invoices/InvoicesReceipts.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-title-md">description</span><span>Invoices &amp; Receipts</span></a>
+        <a href="../analytics/BusinessAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">analytics</span><span>Business Analytics</span></a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-title-md">settings</span><span>Settings</span></a>
+      </nav>
+    </div>
+    <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+        <p class="font-label text-label-md text-on-surface">Bashir Provision Store</p>
+        <p class="font-label text-label-sm text-on-primary-container mt-gutter-xs">Growth Plan · Active</p>
+      </div>
+      <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-title-md">help</span><span>Help &amp; Support</span></a>
+      <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+        <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">BA</span>
+        <div class="min-w-0"><p class="font-label text-label-md text-on-surface">Bashir Abdullahi</p><p class="font-label text-label-sm text-on-surface-variant">Owner</p></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+    <header class="h-16 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant hidden sm:inline">Home /</span>
+        <h1 class="font-headline text-title-md text-on-surface">Invoices &amp; Receipts</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm">EN / Pidgin</button>
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface font-label text-label-sm"><span class="material-symbols-outlined text-label-lg text-primary">store</span><span>Bashir Store</span></span>
+        <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface-variant"><span class="material-symbols-outlined text-title-md">notifications</span><span class="w-2 h-2 rounded-full bg-accent absolute top-1.5 right-1.5"></span></button>
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">BA</span>
+      </div>
+    </header>
+
+    <main class="p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-lg text-on-surface">Invoices &amp; Receipts</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Create itemised Naira invoices and preview printable customer receipts.</p>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Left: Invoice List + Creation Form -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-x-auto">
+            <div class="p-gutter-md border-b border-outline-variant"><h3 class="font-title text-title-md text-on-surface">Recent Invoices</h3></div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Invoice</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Customer</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Total</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="bg-primary-container">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">INV-2026-084</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium">Mama Titi Stores</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-semibold tabular-nums">₦84,000</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">INV-2026-083</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium">Chinedu Okafor</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-semibold tabular-nums">₦78,000</td>
+                  <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Part Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Create Invoice Form -->
+          <form onsubmit="event.preventDefault();" class="bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-on-surface">Create New Invoice</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Customer Name</span>
+                <input type="text" value="Mama Titi Stores" class="rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Payment Status</span>
+                <select class="rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md">
+                  <option selected>Paid</option>
+                  <option>Unpaid</option>
+                  <option>Part Paid</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-md text-on-surface">Itemised Products</p>
+              <div class="grid grid-cols-12 gap-gutter-sm items-center font-body text-body-sm">
+                <span class="col-span-6">Indomie Chicken (5 cartons)</span>
+                <span class="col-span-3 text-right tabular-nums">₦12,000</span>
+                <span class="col-span-3 text-right font-medium tabular-nums">₦60,000</span>
+              </div>
+              <div class="grid grid-cols-12 gap-gutter-sm items-center font-body text-body-sm">
+                <span class="col-span-6">Milo Refill 400g (8 packs)</span>
+                <span class="col-span-3 text-right tabular-nums">₦3,500</span>
+                <span class="col-span-3 text-right font-medium tabular-nums">₦28,000</span>
+              </div>
+              <div class="border-t border-outline-variant pt-gutter-sm mt-gutter-xs flex flex-col gap-gutter-xs text-body-sm">
+                <div class="flex justify-between"><span>Subtotal</span><span class="tabular-nums">₦88,000</span></div>
+                <div class="flex justify-between text-on-success-container"><span>Discount</span><span class="tabular-nums">-₦4,000</span></div>
+                <div class="flex justify-between font-title text-title-md text-on-surface"><span>Total</span><span class="tabular-nums">₦84,000</span></div>
+              </div>
+            </div>
+
+            <button type="submit" class="bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg self-start">Save Invoice</button>
+          </form>
+        </div>
+
+        <!-- Right: Printable Nigerian Naira Receipt Preview -->
+        <aside class="lg:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm self-start flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-on-surface">Printable Receipt Preview</h3>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+          </div>
+
+          <div class="bg-background border border-dashed border-outline rounded p-gutter-lg flex flex-col gap-gutter-md font-mono text-mono-sm">
+            <div class="text-center border-b border-dashed border-outline pb-gutter-md">
+              <p class="font-headline text-title-md text-on-surface">BASHIR PROVISION STORE</p>
+              <p class="text-on-surface-variant">14 Herbert Macaulay Way, Yaba, Lagos</p>
+              <p class="text-on-surface-variant">+234 803 456 7890</p>
+            </div>
+
+            <div class="flex justify-between text-on-surface-variant">
+              <span>RCPT: #INV-2026-084</span>
+              <span>29 Dec 2026</span>
+            </div>
+            <div class="text-on-surface">Customer: Mama Titi Stores</div>
+
+            <div class="border-y border-dashed border-outline py-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex justify-between"><span>5x Indomie Chicken</span><span class="tabular-nums">₦60,000</span></div>
+              <div class="flex justify-between"><span>8x Milo Refill 400g</span><span class="tabular-nums">₦28,000</span></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between text-on-surface-variant"><span>Subtotal</span><span class="tabular-nums">₦88,000</span></div>
+              <div class="flex justify-between text-on-surface-variant"><span>Discount</span><span class="tabular-nums">-₦4,000</span></div>
+              <div class="flex justify-between font-bold text-body-md text-on-surface pt-gutter-xs border-t border-outline-variant"><span>TOTAL PAID</span><span class="tabular-nums">₦84,000</span></div>
+            </div>
+
+            <p class="text-center text-on-surface-variant pt-gutter-sm border-t border-dashed border-outline">
+              Thank you for your patronage! · Powered by NaijaBiz AI
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant grid grid-cols-5 h-16" aria-label="Mobile navigation">
+    <a href="../dashboard/MainDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm"><span class="material-symbols-outlined text-title-md">dashboard</span><span>Overview</span></a>
+    <a href="../ai-assistant/AIAssistant.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm"><span class="material-symbols-outlined text-title-md">smart_toy</span><span>AI Chat</span></a>
+    <a href="../sales/SalesTransactions.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm"><span class="material-symbols-outlined text-title-md">receipt_long</span><span>Sales</span></a>
+    <a href="../inventory/ProductsInventory.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm"><span class="material-symbols-outlined text-title-md">inventory_2</span><span>Stock</span></a>
+    <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-primary font-label text-label-sm"><span class="material-symbols-outlined text-title-md">menu</span><span>More</span></a>
+  </nav>
+
+
+</body></html>

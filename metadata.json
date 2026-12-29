@@ -1,0 +1,6 @@
+{
+  "name": "NaijaBiz AI",
+  "description": "Run your Nigerian retail shop or mini-mart by talking to AI in English or Nigerian Pidgin. Track Naira sales, live inventory, expenses, customers, orders, analytics, and printable receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Onboarding — NaijaBiz AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3d8d3cecc83c709f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087443',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#064E3B',
+        'secondary': '#064E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAE5',
+        'on-secondary-container': '#064E3B',
+        'accent': '#22C55E',
+        'on-accent': '#064A38',
+        'background': '#F8FAFC',
+        'on-background': '#17231E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17231E',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'warning': '#F59E0B',
+        'on-warning': '#17231E',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Onboarding Header -->
+  <header class="bg-surface border-b border-outline-variant">
+    <div class="max-w-4xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        </span>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">NaijaBiz AI Setup</span>
+      </div>
+      <span id="step-counter" class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Step 1 of 5</span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+    <!-- Step Progress Bar -->
+    <div class="grid grid-cols-5 gap-gutter-sm" aria-label="Onboarding progress">
+      <div id="prog-1" class="h-1.5 rounded-full bg-primary"></div>
+      <div id="prog-2" class="h-1.5 rounded-full bg-surface-container-high"></div>
+      <div id="prog-3" class="h-1.5 rounded-full bg-surface-container-high"></div>
+      <div id="prog-4" class="h-1.5 rounded-full bg-surface-container-high"></div>
+      <div id="prog-5" class="h-1.5 rounded-full bg-surface-container-high"></div>
+    </div>
+
+    <!-- Step 1: Welcome -->
+    <section id="step-1" class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div class="w-12 h-12 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">waving_hand</span>
+      </div>
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Welcome to NaijaBiz AI, Bashir</h1>
+        <p class="font-body text-body-lg text-on-surface-variant mt-gutter-sm" data-design-text-token="body-lg">
+          Let&#39;s set up your shop in 2 minutes so your AI assistant can start recording sales, tracking inventory, and generating Naira receipts for you.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+          <p class="font-title text-title-md text-on-surface">1. Store Profile</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Name, type, and location</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+          <p class="font-title text-title-md text-on-surface">2. Language &amp; ₦</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">English or Nigerian Pidgin</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+          <p class="font-title text-title-md text-on-surface">3. Starter Stock</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Add your fast-moving items</p>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="goToStep(2)" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary hover:bg-secondary px-gutter-lg py-gutter-sm rounded font-label text-label-lg">
+          <span>Start Business Setup</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Business Information -->
+    <section id="step-2" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tell us about your business</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">This appears on your customer receipts and invoices.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+          <span class="font-label text-label-md text-on-surface">Business name</span>
+          <input type="text" value="Bashir Provision Store" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Business type</span>
+          <select class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md">
+            <option selected>Provision Store / Mini-Mart</option>
+            <option>Supermarket</option>
+            <option>Wholesale Distributor</option>
+            <option>Pharmacy / Cosmetics</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Business phone number</span>
+          <input type="tel" value="+234 803 456 7890" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+          <span class="font-label text-label-md text-on-surface">Business location</span>
+          <input type="text" value="14 Herbert Macaulay Way, Yaba, Lagos" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm text-body-md">
+        </label>
+      </div>
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="goToStep(1)" class="bg-surface border border-outline-variant text-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-lg">Back</button>
+        <button type="button" onclick="goToStep(3)" class="bg-primary text-on-primary hover:bg-secondary px-gutter-lg py-gutter-sm rounded font-label text-label-lg">Save &amp; Continue</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Currency and Preferences -->
+    <section id="step-3" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Currency &amp; AI language preferences</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Choose how your assistant communicates with you.</p>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface">Default Currency</p>
+            <p class="font-body text-body-sm text-on-surface-variant">All sales, expenses, and receipts will use Nigerian Naira</p>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg">Nigerian Naira (₦)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="border-2 border-primary bg-primary-container rounded-md p-gutter-md cursor-pointer flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-primary-container">English + Nigerian Pidgin</span>
+              <input type="radio" name="lang" checked class="text-primary focus:ring-primary">
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">&#34;Abeg, I sell 5 cartons of Indomie at ₦12,000&#34;</p>
+          </label>
+          <label class="border border-outline-variant bg-surface rounded-md p-gutter-md cursor-pointer flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">Standard English Only</span>
+              <input type="radio" name="lang" class="text-primary focus:ring-primary">
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">&#34;Record sale of 5 cartons of Indomie at ₦12,000&#34;</p>
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="goToStep(2)" class="bg-surface border border-outline-variant text-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-lg">Back</button>
+        <button type="button" onclick="goToStep(4)" class="bg-primary text-on-primary hover:bg-secondary px-gutter-lg py-gutter-sm rounded font-label text-label-lg">Save Preferences</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Initial Products & Inventory -->
+    <section id="step-4" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div>
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add initial products &amp; stock alerts</h2>
+        <p class="font-body text-body-sm text-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Start with common provision store items or add more anytime via AI chat.</p>
+      </div>
+      <div class="border border-outline-variant rounded-md divide-y divide-outline-variant">
+        <div class="p-gutter-md flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface">Indomie Chicken (Carton)</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Selling: ₦12,000 · Stock: 24 cartons</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface">Peak Milk Evaporated (Tin)</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Selling: ₦1,150 · Stock: 48 tins</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+        </div>
+        <div class="p-gutter-md flex items-center justify-between">
+          <div>
+            <p class="font-title text-title-md text-on-surface">Golden Morn (500g)</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Selling: ₦2,800 · Stock: 18 packs</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Ready</span>
+        </div>
+      </div>
+      <label class="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-md p-gutter-md">
+        <div>
+          <span class="font-title text-title-md text-on-surface block">Low-stock alert threshold</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Notify me when any item drops below 10 units</span>
+        </div>
+        <input type="number" value="10" class="w-20 rounded border border-outline-variant bg-surface px-gutter-sm py-gutter-xs text-body-md text-right tabular-nums">
+      </label>
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="goToStep(3)" class="bg-surface border border-outline-variant text-on-surface px-gutter-md py-gutter-sm rounded font-label text-label-lg">Back</button>
+        <button type="button" onclick="goToStep(5)" class="bg-primary text-on-primary hover:bg-secondary px-gutter-lg py-gutter-sm rounded font-label text-label-lg">Complete Setup</button>
+      </div>
+    </section>
+
+    <!-- Step 5: Success -->
+    <section id="step-5" hidden class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+      <div class="w-14 h-14 rounded-full bg-success-container text-on-success-container inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="max-w-lg">
+        <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Bashir Provision Store is ready!</h2>
+        <p class="font-body text-body-lg text-on-surface-variant mt-gutter-sm" data-design-text-token="body-lg">
+          Meet your NaijaBiz AI assistant. Just type or speak in English or Pidgin to record your first sale or check your stock.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+        <a href="../ai-assistant/AIAssistant.html" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary hover:bg-secondary px-gutter-lg py-gutter-md rounded font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          <span>Talk to AI Assistant</span>
+        </a>
+        <a href="../dashboard/MainDashboard.html" class="inline-flex items-center gap-gutter-sm bg-surface border border-outline-variant text-on-surface hover:bg-surface-container px-gutter-lg py-gutter-md rounded font-label text-label-lg">
+          <span>Go to Main Dashboard</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goToStep(step) {
+      for (var i = 1; i <= 5; i++) {
+        document.getElementById('step-' + i).hidden = (i !== step);
+        var bar = document.getElementById('prog-' + i);
+        bar.className = i <= step ? 'h-1.5 rounded-full bg-primary' : 'h-1.5 rounded-full bg-surface-container-high';
+      }
+      document.getElementById('step-counter').textContent = 'Step ' + step + ' of 5';
+    }
+  </script>
+
+
+</body></html>

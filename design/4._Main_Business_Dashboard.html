@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — NaijaBiz AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3d8d3cecc83c709f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087443',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#064E3B',
+        'secondary': '#064E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAE5',
+        'on-secondary-container': '#064E3B',
+        'accent': '#22C55E',
+        'on-accent': '#064A38',
+        'background': '#F8FAFC',
+        'on-background': '#17231E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17231E',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'warning': '#F59E0B',
+        'on-warning': '#17231E',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Persistent Left Sidebar (Desktop) -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col bg-surface border-r border-outline-variant min-h-screen shrink-0 justify-between">
+    <div class="p-gutter-md flex flex-col gap-gutter-lg">
+      <a href="../dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        </span>
+        <div class="min-w-0">
+          <span class="font-headline text-title-md text-on-surface block" data-design-text-token="title-md">NaijaBiz AI</span>
+          <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Your business. Your control.</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Sidebar navigation">
+        <a href="../dashboard/MainDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../ai-assistant/AIAssistant.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          <span>AI Assistant</span>
+        </a>
+        <a href="../sales/SalesTransactions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+          <span>Sales &amp; Transactions</span>
+        </a>
+        <a href="../inventory/ProductsInventory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+          <span>Products &amp; Inventory</span>
+        </a>
+        <a href="../expenses/ExpensesManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../customers/CustomersOrders.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Customers &amp; Orders</span>
+        </a>
+        <a href="../invoices/InvoicesReceipts.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          <span>Invoices &amp; Receipts</span>
+        </a>
+        <a href="../analytics/BusinessAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+          <span>Business Analytics</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Sidebar -->
+    <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+        <p class="font-label text-label-md text-on-surface">Bashir Provision Store</p>
+        <p class="font-label text-label-sm text-on-primary-container mt-gutter-xs">Growth Plan · Active</p>
+      </div>
+      <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        <span>Help &amp; Support</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+        <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">BA</span>
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-on-surface">Bashir Abdullahi</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Owner</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+    <!-- Top Navigation Bar -->
+    <header class="h-16 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant hidden sm:inline">Home /</span>
+        <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Overview</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden md:flex items-center relative w-64">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search sales, products..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <button type="button" onclick="toggleLang(this)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-container">
+          EN / Pidgin
+        </button>
+
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">store</span>
+          <span>Bashir Store</span>
+        </span>
+
+        <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent absolute top-1.5 right-1.5"></span>
+        </button>
+
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">BA</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Welcome + Prominent AI Input -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Good morning, Bashir 👋</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Here&#39;s what&#39;s happening with your business today.</p>
+          </div>
+          <a href="../sales/SalesTransactions.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg self-start">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Record New Sale</span>
+          </a>
+        </div>
+
+        <!-- Prominent AI Prompt Bar -->
+        <form action="../ai-assistant/AIAssistant.html" class="bg-surface border-2 border-primary rounded-md p-gutter-sm flex items-center gap-gutter-sm shadow-sm">
+          <span class="w-9 h-9 rounded bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          </span>
+          <input type="text" placeholder="Ask NaijaBiz anything about your business..." class="flex-1 min-w-0 border-0 bg-transparent text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <button type="submit" class="bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg shrink-0">Ask AI</button>
+        </form>
+      </section>
+
+      <!-- 5 KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Sales Today</span>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">trending_up</span>
+          </div>
+          <p class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₦485,000</p>
+          <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">+14.2% vs yesterday</span>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Total Expenses Today</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">payments</span>
+          </div>
+          <p class="font-headline text-headline-md text-on-surface tabular-nums">₦85,000</p>
+          <span class="font-label text-label-sm text-on-surface-variant">Restocking &amp; transport</span>
+        </article>
+
+        <article class="bg-primary-container border border-primary rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-primary-container">Estimated Net Position</span>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <p class="font-headline text-headline-md text-on-primary-container tabular-nums">₦400,000</p>
+          <span class="font-label text-label-sm text-on-primary-container">Based on confirmed entries</span>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Total Products</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">inventory_2</span>
+          </div>
+          <p class="font-headline text-headline-md text-on-surface tabular-nums">126</p>
+          <span class="font-label text-label-sm text-on-surface-variant">Active retail SKUs</span>
+        </article>
+
+        <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Low Stock Products</span>
+            <span class="material-symbols-outlined text-warning text-title-md" aria-hidden="true">warning</span>
+          </div>
+          <p class="font-headline text-headline-md text-on-surface tabular-nums">8</p>
+          <a href="../inventory/ProductsInventory.html" class="font-label text-label-sm text-primary hover:underline">Review items →</a>
+        </article>
+      </section>
+
+      <!-- Charts & AI Insights -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Sales Performance & Revenue vs Expense -->
+        <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sales &amp; Expense Performance (Last 7 Days)</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Daily confirmed Naira inflow vs recorded expenses</p>
+            </div>
+            <div class="flex items-center gap-gutter-md font-label text-label-sm">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Sales</span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>Expenses</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 640 200" class="w-full h-48" role="img" aria-label="7-day sales and expense chart">
+            <line x1="40" y1="30" x2="620" y2="30" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+            <line x1="40" y1="85" x2="620" y2="85" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+            <line x1="40" y1="140" x2="620" y2="140" stroke="#E2E8F0"></line>
+            <!-- Sales Line -->
+            <polyline fill="none" stroke="#087443" stroke-width="3" points="70,110 155,90 240,95 325,65 410,75 495,48 580,38"></polyline>
+            <circle cx="70" cy="110" r="4" fill="#087443"></circle><circle cx="155" cy="90" r="4" fill="#087443"></circle><circle cx="240" cy="95" r="4" fill="#087443"></circle><circle cx="325" cy="65" r="4" fill="#087443"></circle><circle cx="410" cy="75" r="4" fill="#087443"></circle><circle cx="495" cy="48" r="4" fill="#087443"></circle><circle cx="580" cy="38" r="5" fill="#22C55E"></circle>
+            <!-- Expenses Line -->
+            <polyline fill="none" stroke="#F59E0B" stroke-width="2.5" points="70,130 155,126 240,118 325,128 410,122 495,115 580,124"></polyline>
+            <!-- X labels -->
+            <text x="70" y="165" font-size="11" fill="#64748B" text-anchor="middle">Mon</text>
+            <text x="155" y="165" font-size="11" fill="#64748B" text-anchor="middle">Tue</text>
+            <text x="240" y="165" font-size="11" fill="#64748B" text-anchor="middle">Wed</text>
+            <text x="325" y="165" font-size="11" fill="#64748B" text-anchor="middle">Thu</text>
+            <text x="410" y="165" font-size="11" fill="#64748B" text-anchor="middle">Fri</text>
+            <text x="495" y="165" font-size="11" fill="#64748B" text-anchor="middle">Sat</text>
+            <text x="580" y="165" font-size="11" fill="#17231E" font-weight="600" text-anchor="middle">Today</text>
+          </svg>
+        </div>
+
+        <!-- AI Business Insights -->
+        <aside class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI Business Insights</h3>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Estimate</span>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-on-surface">Indomie Chicken demand is up</p>
+              <p class="font-body text-body-sm text-on-surface-variant">You sold 18 cartons this week (+22% vs last week). Restock before Friday.</p>
+            </div>
+
+            <div class="bg-warning-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-on-warning-container">8 items running low</p>
+              <p class="font-body text-body-sm text-on-warning-container">Peak Milk (Tin) and Dangote Sugar (1kg) are below your 10-unit threshold.</p>
+            </div>
+          </div>
+
+          <a href="../ai-assistant/AIAssistant.html" class="inline-flex items-center justify-center bg-primary-container text-on-primary-container hover:bg-secondary-container px-gutter-md py-gutter-sm rounded font-label text-label-lg">
+            Open AI Assistant →
+          </a>
+        </aside>
+      </section>
+
+      <!-- Recent Transactions & Best-Selling Products -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Recent Transactions Table -->
+        <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+          <div class="p-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Confirmed Transactions</h3>
+            <a href="../sales/SalesTransactions.html" class="font-label text-label-md text-primary hover:underline">View all</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">ID</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Product</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant">Method</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">TXN-8492</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Indomie Chicken (5 cartons)</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant">Transfer</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-on-surface text-right tabular-nums">₦60,000</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">TXN-8491</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Peak Milk Tin (24 units)</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant">POS Card</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-on-surface text-right tabular-nums">₦27,600</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">TXN-8490</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">Golden Morn 500g (10 packs)</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant">Cash</td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-on-surface text-right tabular-nums">₦28,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Best-Selling Products -->
+        <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Best-Selling Products</h3>
+            <a href="../analytics/BusinessAnalytics.html" class="font-label text-label-md text-primary hover:underline">Analytics</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+              <div>
+                <p class="font-body text-body-md text-on-surface font-medium">Indomie Chicken</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">18 cartons sold</p>
+              </div>
+              <span class="font-body text-body-md font-semibold text-on-surface tabular-nums">₦216,000</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+              <div>
+                <p class="font-body text-body-md text-on-surface font-medium">Peak Milk Evaporated</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">92 tins sold</p>
+              </div>
+              <span class="font-body text-body-md font-semibold text-on-surface tabular-nums">₦105,800</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs">
+              <div>
+                <p class="font-body text-body-md text-on-surface font-medium">Vegetable Oil (5L)</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">11 kegs sold</p>
+              </div>
+              <span class="font-body text-body-md font-semibold text-on-surface tabular-nums">₦99,000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant grid grid-cols-5 h-16" aria-label="Mobile navigation">
+    <a href="../dashboard/MainDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+      <span>Overview</span>
+    </a>
+    <a href="../ai-assistant/AIAssistant.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span>AI Chat</span>
+    </a>
+    <a href="../sales/SalesTransactions.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+      <span>Sales</span>
+    </a>
+    <a href="../inventory/ProductsInventory.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+      <span>Stock</span>
+    </a>
+    <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      <span>More</span>
+    </a>
+  </nav>
+
+  <script>
+    function toggleLang(btn) {
+      btn.textContent = btn.textContent.indexOf('EN / Pidgin') !== -1 ? 'Pidgin Active' : 'EN / Pidgin';
+    }
+  </script>
+
+
+</body></html>

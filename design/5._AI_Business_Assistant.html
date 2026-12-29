@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Business Assistant — NaijaBiz AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3d8d3cecc83c709f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087443',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECFDF5',
+        'on-primary-container': '#064E3B',
+        'secondary': '#064E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAE5',
+        'on-secondary-container': '#064E3B',
+        'accent': '#22C55E',
+        'on-accent': '#064A38',
+        'background': '#F8FAFC',
+        'on-background': '#17231E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17231E',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'warning': '#F59E0B',
+        'on-warning': '#17231E',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Persistent Left Sidebar (Desktop) -->
+  <aside class="hidden lg:flex lg:w-64 lg:flex-col bg-surface border-r border-outline-variant min-h-screen shrink-0 justify-between">
+    <div class="p-gutter-md flex flex-col gap-gutter-lg">
+      <a href="../dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        </span>
+        <div class="min-w-0">
+          <span class="font-headline text-title-md text-on-surface block">NaijaBiz AI</span>
+          <span class="font-label text-label-sm text-on-surface-variant block">Your business. Your control.</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Sidebar navigation">
+        <a href="../dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../ai-assistant/AIAssistant.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          <span>AI Assistant</span>
+        </a>
+        <a href="../sales/SalesTransactions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+          <span>Sales &amp; Transactions</span>
+        </a>
+        <a href="../inventory/ProductsInventory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+          <span>Products &amp; Inventory</span>
+        </a>
+        <a href="../expenses/ExpensesManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span>Expenses</span>
+        </a>
+        <a href="../customers/CustomersOrders.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Customers &amp; Orders</span>
+        </a>
+        <a href="../invoices/InvoicesReceipts.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          <span>Invoices &amp; Receipts</span>
+        </a>
+        <a href="../analytics/BusinessAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+          <span>Business Analytics</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+        <p class="font-label text-label-md text-on-surface">Bashir Provision Store</p>
+        <p class="font-label text-label-sm text-on-primary-container mt-gutter-xs">Growth Plan · Active</p>
+      </div>
+      <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs text-on-surface-variant hover:text-on-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        <span>Help &amp; Support</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+        <span class="w-8 h-8 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">BA</span>
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-on-surface">Bashir Abdullahi</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Owner</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+    <header class="h-16 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant hidden sm:inline">Home /</span>
+        <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">AI Business Assistant</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden md:flex items-center relative w-64">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search sales, products..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-primary-container text-on-primary-container font-label text-label-sm">
+          EN / Pidgin
+        </button>
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">store</span>
+          <span>Bashir Store</span>
+        </span>
+        <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface border border-outline-variant text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-accent absolute top-1.5 right-1.5"></span>
+        </button>
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-sm">BA</span>
+      </div>
+    </header>
+
+    <!-- AI Split Workspace: History Sidebar + Main Conversation -->
+    <div class="flex-1 grid grid-cols-1 xl:grid-cols-12 min-h-0">
+      <!-- Conversation History Sidebar -->
+      <aside class="hidden xl:flex xl:col-span-3 bg-surface border-r border-outline-variant p-gutter-md flex-col gap-gutter-md">
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_comment</span>
+          <span>New Conversation</span>
+        </button>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-sm text-on-surface-variant px-gutter-xs">TODAY</p>
+          <button type="button" class="text-left px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md">
+            Indomie cartons sale (Pidgin)
+          </button>
+          <button type="button" class="text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-container text-on-surface font-body text-body-sm">
+            Morning sales &amp; low stock check
+          </button>
+          <button type="button" class="text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-container text-on-surface font-body text-body-sm">
+            Transport expense ₦8,500
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-label text-label-sm text-on-surface-variant px-gutter-xs">YESTERDAY</p>
+          <button type="button" class="text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-container text-on-surface font-body text-body-sm">
+            Restock Peak Milk &amp; Milo
+          </button>
+          <button type="button" class="text-left px-gutter-sm py-gutter-sm rounded hover:bg-surface-container text-on-surface font-body text-body-sm">
+            Invoice for Mama Titi Stores
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Conversation Panel -->
+      <main class="xl:col-span-9 flex flex-col justify-between p-gutter-md lg:p-gutter-lg gap-gutter-md max-w-4xl w-full mx-auto">
+        <!-- Suggested Prompts Bar -->
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant mr-gutter-xs">Try asking:</span>
+          <button type="button" onclick="fillPrompt(this.textContent)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant hover:border-primary font-body text-body-sm text-on-surface">&#34;How much did I sell today?&#34;</button>
+          <button type="button" onclick="fillPrompt(this.textContent)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant hover:border-primary font-body text-body-sm text-on-surface">&#34;Add 20 cartons of Indomie to my inventory.&#34;</button>
+          <button type="button" onclick="fillPrompt(this.textContent)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant hover:border-primary font-body text-body-sm text-on-surface">&#34;Record today&#39;s transportation expenses.&#34;</button>
+          <button type="button" onclick="fillPrompt(this.textContent)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant hover:border-primary font-body text-body-sm text-on-surface">&#34;Show me my best-selling products.&#34;</button>
+          <button type="button" onclick="fillPrompt(this.textContent)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface border border-outline-variant hover:border-primary font-body text-body-sm text-on-surface">&#34;Which products are running low?&#34;</button>
+        </div>
+
+        <!-- Conversation Thread -->
+        <div id="chat-thread" class="flex-1 flex flex-col gap-gutter-lg py-gutter-sm">
+          <!-- Earlier Completed Example (English) -->
+          <div class="self-end bg-secondary text-on-secondary rounded-lg px-gutter-md py-gutter-sm max-w-md shadow-sm">
+            <p class="font-body text-body-md" data-design-text-token="body-md">How much did I sell today?</p>
+          </div>
+
+          <div class="self-start flex flex-col gap-gutter-sm max-w-xl">
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface self-start font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md text-success" aria-hidden="true">check_circle</span>
+              <span>Tool Completed · Queried today&#39;s confirmed ledger</span>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                So far today (29 Dec 2026), your confirmed sales total is <strong class="tabular-nums">₦485,000</strong> across 19 transactions. Your top item is Indomie Chicken (5 cartons).
+              </p>
+            </div>
+          </div>
+
+          <!-- Signature Pidgin Conversation with Draft Confirmation Card -->
+          <div class="self-end bg-secondary text-on-secondary rounded-lg px-gutter-md py-gutter-sm max-w-md shadow-sm">
+            <p class="font-body text-body-md" data-design-text-token="body-md">Abeg, I sell 5 cartons of Indomie at ₦12,000 each.</p>
+          </div>
+
+          <div class="self-start flex flex-col gap-gutter-sm max-w-xl w-full">
+            <!-- Execution State Indicator -->
+            <div id="ai-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container self-start font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">pending_actions</span>
+              <span>Waiting for confirmation · Not yet saved to ledger</span>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                Alright! I&#39;ve prepared your sales record. Please check the details below and confirm before I update your sales and stock.
+              </p>
+
+              <!-- Structured Draft Transaction Preview Card (Distinct from Confirmed Records) -->
+              <article id="draft-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-primary-container border border-dashed border-primary rounded-md p-gutter-md flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">receipt_long</span>
+                    <h3 class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Prepared Sales Record</h3>
+                  </div>
+                  <span id="draft-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">AI Draft</span>
+                </header>
+
+                <div class="bg-surface border border-outline-variant rounded p-gutter-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Product</span>
+                    <span class="font-body text-body-md font-medium text-on-surface">Indomie</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Quantity</span>
+                    <span class="font-body text-body-md font-medium text-on-surface tabular-nums">5 cartons</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Unit Price</span>
+                    <span class="font-body text-body-md font-medium text-on-surface tabular-nums">₦12,000</span>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant block">Total</span>
+                    <span class="font-title text-title-md text-primary tabular-nums">₦60,000</span>
+                  </div>
+                </div>
+
+                <footer id="draft-actions" class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" onclick="confirmAiTransaction()" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                    <span>Confirm Transaction</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-gutter-xs bg-surface text-on-surface border border-outline-variant hover:bg-surface-container px-gutter-md py-gutter-sm rounded font-label text-label-lg">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                    <span>Edit Details</span>
+                  </button>
+                </footer>
+
+                <!-- Confirmed Success State (hidden until confirmed) -->
+                <div id="confirmed-banner" hidden class="bg-success-container text-on-success-container rounded p-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+                    <span class="font-label text-label-md">Transaction confirmed &amp; saved (#TXN-8493) · Stock updated (-5 cartons)</span>
+                  </div>
+                  <a href="../invoices/InvoicesReceipts.html" class="font-label text-label-sm underline">Print Receipt</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Message Input Bar -->
+        <form onsubmit="handleSend(event)" class="bg-surface border border-outline-variant rounded-lg p-gutter-sm shadow-sm flex flex-col gap-gutter-sm sticky bottom-16 lg:bottom-4">
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-xs sm:gap-gutter-sm">
+            <button type="button" aria-label="Attach receipt or photo" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">attach_file</span>
+            </button>
+            <input id="ai-input" type="text" placeholder="Type in English or Pidgin..." class="flex-1 min-w-0 border-0 bg-transparent text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            <button type="button" aria-label="Voice input" title="Voice input" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            </button>
+            <select aria-label="Language" class="hidden sm:block rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface shrink-0">
+              <option selected>EN + Pidgin</option>
+              <option>English</option>
+              <option>Pidgin</option>
+            </select>
+            <button type="submit" aria-label="Send message" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary hover:bg-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg shrink-0">
+              <span>Send</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant grid grid-cols-5 h-16" aria-label="Mobile navigation">
+    <a href="../dashboard/MainDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+      <span>Overview</span>
+    </a>
+    <a href="../ai-assistant/AIAssistant.html" class="flex flex-col items-center justify-center gap-gutter-xs text-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+      <span>AI Chat</span>
+    </a>
+    <a href="../sales/SalesTransactions.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+      <span>Sales</span>
+    </a>
+    <a href="../inventory/ProductsInventory.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+      <span>Stock</span>
+    </a>
+    <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      <span>More</span>
+    </a>
+  </nav>
+
+  <script>
+    function fillPrompt(text) {
+      document.getElementById('ai-input').value = text.replace(/^"|"$/g, '');
+      document.getElementById('ai-input').focus();
+    }
+    function confirmAiTransaction() {
+      var pill = document.getElementById('ai-status-pill');
+      pill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container self-start font-label text-label-sm';
+      pill.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span><span>Completed · Recorded in Sales Ledger</span>';
+
+      var card = document.getElementById('draft-card');
+      card.className = 'bg-surface border border-primary rounded-md p-gutter-md flex flex-col gap-gutter-md';
+
+      var badge = document.getElementById('draft-badge');
+      badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      badge.textContent = 'Confirmed';
+
+      document.getElementById('draft-actions').hidden = true;
+      document.getElementById('confirmed-banner').hidden = false;
+    }
+    function handleSend(e) {
+      e.preventDefault();
+      var input = document.getElementById('ai-input');
+      if (!input.value.trim()) return;
+      var thread = document.getElementById('chat-thread');
+      var userBubble = document.createElement('div');
+      userBubble.className = 'self-end bg-secondary text-on-secondary rounded-lg px-gutter-md py-gutter-sm max-w-md shadow-sm';
+      userBubble.innerHTML = '<p class="font-body text-body-md"></p>';
+      userBubble.querySelector('p').textContent = input.value;
+      thread.appendChild(userBubble);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>
