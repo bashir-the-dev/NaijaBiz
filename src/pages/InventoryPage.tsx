@@ -303,8 +303,27 @@ export function InventoryPage() {
                       +{formatNaira(unitMargin)}/unit
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-on-surface text-right tabular-nums whitespace-nowrap">
-                    {p.quantity} {p.unit}
+                  <td className="px-4 py-3 text-right tabular-nums whitespace-nowrap">
+                    <span className="text-sm font-medium text-on-surface block">
+                      {p.quantity} {p.unit}
+                    </span>
+                    <div className="w-20 ml-auto h-1.5 rounded-full bg-surface-container mt-1 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${
+                          st === 'In Stock'
+                            ? 'bg-primary'
+                            : st === 'Low Stock'
+                              ? 'bg-warning'
+                              : 'bg-error'
+                        }`}
+                        style={{
+                          width: `${Math.min(
+                            100,
+                            Math.max(p.quantity > 0 ? 10 : 0, Math.round((p.quantity / Math.max(1, data.profile.lowStockThreshold * 3)) * 100))
+                          )}%`,
+                        }}
+                      />
+                    </div>
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">
                     <StatusLabel

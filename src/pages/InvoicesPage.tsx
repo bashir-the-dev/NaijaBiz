@@ -364,10 +364,10 @@ export function InvoicesPage() {
 
             <div
               id="printable-receipt"
-              className="bg-background border border-dashed border-outline rounded-lg p-5 flex flex-col gap-4 font-mono text-xs"
+              className="bg-background border border-dashed border-outline rounded-xl p-5 flex flex-col gap-4 font-mono text-xs"
             >
               <div className="text-center border-b border-dashed border-outline pb-3.5">
-                <p className="text-sm font-bold text-on-surface uppercase tracking-wide">
+                <p className="text-sm font-bold text-on-surface uppercase tracking-wider">
                   {data.profile.businessName}
                 </p>
                 <p className="text-on-surface-variant mt-1">{data.profile.address}</p>
@@ -378,7 +378,12 @@ export function InvoicesPage() {
                 <span>RCPT: #{activeInvoice.id}</span>
                 <span>{activeInvoice.dateLabel}</span>
               </div>
-              <div className="text-on-surface">Customer: {activeInvoice.customerName}</div>
+              <div className="flex items-center justify-between gap-2 text-on-surface">
+                <span className="truncate">Customer: {activeInvoice.customerName}</span>
+                <span className="font-bold uppercase text-primary shrink-0">
+                  {activeInvoice.status}
+                </span>
+              </div>
 
               <div className="border-y border-dashed border-outline py-3 flex flex-col gap-2">
                 {activeInvoice.items.map((it) => (
@@ -386,7 +391,7 @@ export function InvoicesPage() {
                     <span>
                       {it.quantity}x {it.productName}
                     </span>
-                    <span className="tabular-nums shrink-0">
+                    <span className="tabular-nums shrink-0 font-medium">
                       {formatNaira(it.quantity * it.unitPrice)}
                     </span>
                   </div>
@@ -410,7 +415,7 @@ export function InvoicesPage() {
                       ? 'TOTAL PAID'
                       : `TOTAL (${activeInvoice.status.toUpperCase()})`}
                   </span>
-                  <span className="tabular-nums">{formatNaira(previewTotal)}</span>
+                  <span className="tabular-nums text-primary">{formatNaira(previewTotal)}</span>
                 </div>
               </div>
 

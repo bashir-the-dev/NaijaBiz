@@ -14,12 +14,14 @@ import {
   ReceiptText,
   RotateCcw,
   Send,
+  Square,
   Trash2,
   X,
 } from 'lucide-react';
 import { COMPACT_INPUT_CLASS, StatusLabel } from '../components/ui';
 import { useStore } from '../context/StoreContext';
 import type { AiDraft, ExpenseCategory, LanguageMode, PaymentMethod } from '../types';
+import { blobToTransmittableAudio } from '../utils/audio';
 import { formatNaira, formatTimeNow } from '../utils/format';
 
 const SUGGESTED_PROMPTS = [
@@ -99,12 +101,12 @@ function DraftCard({ conversationId, messageId, draft }: DraftCardProps) {
 
   return (
     <article
-      className={`rounded-xl p-4 flex flex-col gap-3.5 transition-colors ${
+      className={`rounded-xl p-4 flex flex-col gap-3.5 transition-all duration-150 ${
         isConfirmed
-          ? 'bg-surface border border-primary'
+          ? 'bg-surface border border-primary shadow-[0_2px_10px_rgba(8,116,67,0.08)]'
           : isCancelled
             ? 'bg-surface-container-low border border-outline-variant opacity-80'
-            : 'bg-primary-container border border-dashed border-primary'
+            : 'bg-primary-container/85 border border-dashed border-primary shadow-[0_2px_10px_rgba(8,116,67,0.08)]'
       }`}
     >
       <header className="flex items-center justify-between gap-3">
@@ -472,6 +474,8 @@ export function AiAssistantPage() {
   const [inputText, setInputText] = useState('');
   const [sending, setSending] = useState(false);
   const [listening, setListening] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [attachedImage, setAttachedImage] = useState<{
     name: string;
     mimeType: string;
@@ -482,6 +486,12 @@ export function AiAssistantPage() {
   const composerInputRef = useRef<HTMLInputElement>(null);
   const threadEndRef = useRef<HTMLDivElement>(null);
   const sentPendingRef = useRef<string>('');
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const mediaStreamRef = useRef<MediaStream | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const recordTimerRef = useRef<number | null>(null);
+  const speechRecRef = useRef<{ stop?: () => void } | null>(null);
+  const pendingVoiceActionRef = useRef<'cancel' | 'transcribe' | 'send'>('transcribe');
 
   const activeConv =
     data.conversations.find((c) => c.id === data.activeConversationId) ?? data.conversations[0];
@@ -602,16 +612,95 @@ export function AiAssistantPage() {
     e.target.value = '';
   };
 
-  const handleVoiceToggle = () => {
+  const cleanupRecordingHardware = () => {
+    if (recordTimerRef.current !== null) {
+      window.clearInterval(recordTimerRef.current);
+      recordTimerRef.current = null;
+    }
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+      mediaStreamRef.current = null;
+    }
+    mediaRecorderRef.current = null;
+    setListening(false);
+    setRecordingSeconds(0);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (recordTimerRef.current !== null) {
+        window.clearInterval(recordTimerRef.current);
+      }
+      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+        pendingVoiceActionRef.current = 'cancel';
+        try {
+          mediaRecorderRef.current.stop();
+        } catch {
+          // Ignore teardown error.
+        }
+      }
+      if (mediaStreamRef.current) {
+        mediaStreamRef.current.getTracks().forEach((track) => track.stop());
+      }
+      speechRecRef.current?.stop?.();
+    };
+  }, []);
+
+  const stopRecordingWithAction = (action: 'cancel' | 'transcribe' | 'send') => {
+    pendingVoiceActionRef.current = action;
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      mediaRecorderRef.current.stop();
+      return;
+    }
+    speechRecRef.current?.stop?.();
+    cleanupRecordingHardware();
+  };
+
+  const transcribeRecordedBlob = async (blob: Blob, autoSend: boolean) => {
+    if (blob.size < 256) {
+      showToast('Recording was too short. Hold the mic a moment while speaking.', 'warning');
+      return;
+    }
+    setTranscribing(true);
+    try {
+      const { base64, mimeType } = await blobToTransmittableAudio(blob);
+      const res = await fetch('/api/transcribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          audio: { data: base64, mimeType },
+          language: data.profile.language,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        showToast(json?.error || 'Could not transcribe voice recording.', 'error');
+        return;
+      }
+      const spokenText = typeof json?.text === 'string' ? json.text.trim() : '';
+      if (!spokenText) {
+        showToast('No speech detected. Please try again.', 'warning');
+        return;
+      }
+      if (autoSend) {
+        await sendMessage(spokenText);
+      } else {
+        setInputText((prev) => (prev ? `${prev} ${spokenText}` : spokenText));
+        composerInputRef.current?.focus();
+      }
+    } catch {
+      showToast('Network error while transcribing voice audio.', 'error');
+    } finally {
+      setTranscribing(false);
+    }
+  };
+
+  const startSpeechFallback = () => {
     const SpeechRec =
       (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown }).SpeechRecognition ||
       (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
     if (!SpeechRec) {
-      showToast('Voice dictation is not supported in this browser.', 'info');
-      return;
-    }
-    if (listening) {
-      setListening(false);
+      showToast('Microphone recording is not supported in this browser.', 'warning');
       return;
     }
     try {
@@ -622,7 +711,9 @@ export function AiAssistantPage() {
         onerror: (() => void) | null;
         onend: (() => void) | null;
         start: () => void;
+        stop: () => void;
       };
+      speechRecRef.current = recognition;
       recognition.lang = 'en-NG';
       recognition.interimResults = false;
       recognition.onresult = (event) => {
@@ -642,6 +733,87 @@ export function AiAssistantPage() {
     } catch {
       setListening(false);
       showToast('Voice input could not start.', 'warning');
+    }
+  };
+
+  const handleVoiceToggle = async () => {
+    if (transcribing || sending) return;
+
+    if (listening) {
+      stopRecordingWithAction('transcribe');
+      return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      startSpeechFallback();
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const preferredTypes = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus',
+      ];
+      const chosenType = preferredTypes.find((t) => MediaRecorder.isTypeSupported?.(t));
+      const recorder = chosenType
+        ? new MediaRecorder(stream, { mimeType: chosenType })
+        : new MediaRecorder(stream);
+
+      mediaStreamRef.current = stream;
+      mediaRecorderRef.current = recorder;
+      audioChunksRef.current = [];
+      pendingVoiceActionRef.current = 'transcribe';
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) {
+          audioChunksRef.current.push(ev.data);
+        }
+      };
+
+      recorder.onerror = () => {
+        cleanupRecordingHardware();
+        showToast('Audio recording stopped unexpectedly. Please try again.', 'warning');
+      };
+
+      recorder.onstop = () => {
+        const action = pendingVoiceActionRef.current;
+        const blobType = recorder.mimeType || chosenType || 'audio/webm';
+        const blob = new Blob(audioChunksRef.current, { type: blobType });
+        audioChunksRef.current = [];
+        cleanupRecordingHardware();
+        if (action !== 'cancel') {
+          void transcribeRecordedBlob(blob, action === 'send');
+        }
+      };
+
+      setRecordingSeconds(0);
+      setListening(true);
+      recordTimerRef.current = window.setInterval(() => {
+        setRecordingSeconds((prev) => {
+          if (prev >= 59) {
+            stopRecordingWithAction('transcribe');
+            return 60;
+          }
+          return prev + 1;
+        });
+      }, 1000);
+      recorder.start(250);
+    } catch (err) {
+      cleanupRecordingHardware();
+      const errName = err instanceof DOMException ? err.name : '';
+      if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+        showToast(
+          'Microphone permission was denied. Allow microphone access in your browser site settings.',
+          'warning'
+        );
+      } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+        showToast('No microphone device found on this device.', 'warning');
+      } else {
+        showToast('Could not access microphone. Please check permissions or type instead.', 'warning');
+      }
     }
   };
 
@@ -750,6 +922,15 @@ export function AiAssistantPage() {
             </button>
           </div>
 
+          <div className="bg-surface border border-outline-variant rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-on-surface">
+              NaijaBiz Agent · English &amp; Nigerian Pidgin
+            </span>
+            <span className="text-on-surface-variant">
+              Drafts await your confirmation before saving
+            </span>
+          </div>
+
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-medium text-on-surface-variant mr-1">Try asking:</span>
             {SUGGESTED_PROMPTS.map((prompt) => (
@@ -760,7 +941,7 @@ export function AiAssistantPage() {
                   setInputText(prompt);
                   composerInputRef.current?.focus();
                 }}
-                className="px-3 py-1 rounded-lg bg-surface border border-outline-variant hover:border-primary text-xs text-on-surface transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-surface border border-outline-variant hover:border-primary hover:bg-primary-container/50 text-xs font-medium text-on-surface transition-colors"
               >
                 {prompt}
               </button>
@@ -910,6 +1091,49 @@ export function AiAssistantPage() {
               </button>
             </div>
           )}
+          {listening && (
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-primary-container/90 border border-primary/30 rounded-lg px-3 py-2 text-xs">
+              <div className="flex items-center gap-2 text-on-primary-container font-semibold">
+                <Mic className="w-4 h-4 text-primary shrink-0" />
+                <span>Recording audio</span>
+                <span className="font-mono tabular-nums text-primary">
+                  {Math.floor(recordingSeconds / 60)}:{String(recordingSeconds % 60).padStart(2, '0')}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => stopRecordingWithAction('cancel')}
+                  className="px-2.5 py-1 rounded-md bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface font-medium transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stopRecordingWithAction('transcribe')}
+                  className="px-2.5 py-1 rounded-md bg-surface border border-primary/40 text-on-primary-container hover:bg-surface-container font-semibold transition-colors"
+                >
+                  To Text
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stopRecordingWithAction('send')}
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-primary text-on-primary hover:bg-secondary font-semibold transition-colors"
+                >
+                  <Square className="w-3 h-3 fill-current" />
+                  <span>Stop &amp; Send</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {transcribing && (
+            <div className="flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-xs text-on-surface-variant">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-primary shrink-0" />
+              <span>Transcribing your voice recording...</span>
+            </div>
+          )}
+
           <div className="flex items-center gap-1.5 sm:gap-2">
             <input
               ref={fileInputRef}
@@ -936,16 +1160,17 @@ export function AiAssistantPage() {
               placeholder={
                 data.profile.language === 'Pidgin'
                   ? 'Talk to NaijaBiz for Pidgin (e.g. "I sell 5 cartons Indomie...")'
-                  : 'Type in English or Pidgin...'
+                  : 'Type or tap mic in English or Pidgin...'
               }
               className="flex-1 min-w-0 border-0 bg-transparent text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none px-1"
             />
             <button
               type="button"
-              onClick={handleVoiceToggle}
-              aria-label="Voice input"
-              title={listening ? 'Listening...' : 'Voice input'}
-              className={`inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-colors ${
+              disabled={transcribing || sending}
+              onClick={() => void handleVoiceToggle()}
+              aria-label={listening ? 'Stop voice recording' : 'Record voice message'}
+              title={listening ? 'Stop recording' : 'Record voice note'}
+              className={`inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-colors disabled:opacity-50 ${
                 listening
                   ? 'bg-error-container text-on-error-container'
                   : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
@@ -965,7 +1190,7 @@ export function AiAssistantPage() {
             </select>
             <button
               type="submit"
-              disabled={sending || (!inputText.trim() && !attachedImage)}
+              disabled={sending || transcribing || (!inputText.trim() && !attachedImage)}
               aria-label="Send message"
               className="inline-flex items-center gap-1.5 bg-primary text-on-primary hover:bg-secondary disabled:opacity-50 px-4 py-2 rounded-lg text-sm font-semibold shrink-0 transition-colors whitespace-nowrap"
             >

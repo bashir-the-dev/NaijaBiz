@@ -11,16 +11,16 @@
   --color-on-secondary-container: #064E3B;
   --color-accent: #22C55E;
   --color-on-accent: #064A38;
-  --color-background: #F8FAFC;
-  --color-on-background: #17231E;
+  --color-background: #F6F9F7;
+  --color-on-background: #13201A;
   --color-surface: #FFFFFF;
-  --color-on-surface: #17231E;
-  --color-surface-container-low: #F8FAFC;
-  --color-surface-container: #F1F5F9;
-  --color-surface-container-high: #E2E8F0;
-  --color-on-surface-variant: #64748B;
-  --color-outline: #94A3B8;
-  --color-outline-variant: #E2E8F0;
+  --color-on-surface: #13201A;
+  --color-surface-container-low: #F3F7F4;
+  --color-surface-container: #EBF1ED;
+  --color-surface-container-high: #DCE5DF;
+  --color-on-surface-variant: #5B6B63;
+  --color-outline: #8D9E95;
+  --color-outline-variant: #DFE7E2;
   --color-warning: #F59E0B;
   --color-on-warning: #17231E;
   --color-warning-container: #FEF3C7;
@@ -54,6 +54,7 @@
     color: var(--color-on-surface);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4 {
@@ -84,6 +85,37 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Subtle architectural grid backdrops */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(8, 116, 67, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 116, 67, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-forest-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(91, 107, 99, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 107, 99, 0.4);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -102,7 +134,7 @@
   #printable-receipt,
   #printable-receipt * {
     visibility: visible;
-    color: #17231E !important;
+    color: #13201A !important;
   }
   #printable-receipt {
     position: fixed;
@@ -111,7 +143,7 @@
     width: 100%;
     max-width: 420px;
     margin: 0 auto;
-    border: 1px dashed #64748B !important;
+    border: 1px dashed #5B6B63 !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
     padding: 24px !important;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, Store } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, PlayCircle, Store } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 type AuthTab = 'signin' | 'signup' | 'forgot';
@@ -72,7 +72,7 @@ export function AuthPage() {
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-background text-on-surface">
       {/* Left Brand Panel */}
-      <aside className="hidden lg:flex lg:col-span-5 bg-secondary text-on-secondary p-10 flex-col justify-between min-h-screen">
+      <aside className="hidden lg:flex lg:col-span-5 bg-secondary bg-forest-grid text-on-secondary p-10 flex-col justify-between min-h-screen">
         <button
           type="button"
           onClick={() => navigate('landing')}
@@ -82,7 +82,9 @@ export function AuthPage() {
             <Store className="w-5 h-5" />
           </span>
           <div>
-            <span className="text-base font-bold block leading-tight">NaijaBiz AI</span>
+            <span className="text-base font-bold block leading-tight tracking-wide">
+              NaijaBiz AI
+            </span>
             <span className="text-xs opacity-80 block">
               Your business. Your assistant. Your control.
             </span>
@@ -90,14 +92,24 @@ export function AuthPage() {
         </button>
 
         <div className="flex flex-col gap-6 max-w-md">
-          <h1 className="text-[28px] font-bold leading-tight text-balance">
+          <h1 className="text-[30px] font-bold leading-tight tracking-tight text-balance">
             Your daily shop records, simplified to a conversation.
           </h1>
-          <p className="text-sm leading-relaxed opacity-90">
-            Trusted by Nigerian provision stores and mini-marts to track Naira sales, monitor
-            Indomie and Peak Milk stock, and generate instant receipts.
-          </p>
-          <div className="bg-primary/60 border border-accent/40 rounded-xl p-5">
+          <ul className="flex flex-col gap-2.5 text-sm opacity-95">
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+              <span>English &amp; Nigerian Pidgin sales and expense capture</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+              <span>Human-confirmed ledger updates and stock protection</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+              <span>Printable Naira receipts ready for WhatsApp or thermal print</span>
+            </li>
+          </ul>
+          <div className="bg-primary/65 border border-white/15 rounded-xl p-5">
             <p className="text-sm leading-relaxed">
               &ldquo;Before NaijaBiz AI, I used to lose track of credit sales in my notebook. Now I
               just tell the assistant in Pidgin and confirm.&rdquo;
@@ -124,7 +136,7 @@ export function AuthPage() {
           <span className="text-base font-bold text-on-surface">NaijaBiz AI</span>
         </button>
 
-        <div className="w-full max-w-md bg-surface border border-outline-variant rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+        <div className="w-full max-w-md bg-surface border border-outline-variant rounded-2xl p-6 sm:p-8 shadow-[0_8px_30px_-14px_rgba(19,32,26,0.12)] flex flex-col gap-6">
           {/* Mode Tabs */}
           <div
             className="grid grid-cols-3 gap-1 bg-surface-container p-1 rounded-lg"
@@ -218,12 +230,22 @@ export function AuthPage() {
                 </div>
               </label>
 
-              <button
-                type="submit"
-                className="w-full bg-primary text-on-primary hover:bg-secondary px-4 py-2.5 rounded-lg text-sm font-semibold mt-1 transition-colors"
-              >
-                Sign In to Dashboard
-              </button>
+              <div className="flex flex-col gap-2.5 mt-1">
+                <button
+                  type="submit"
+                  className="w-full bg-primary text-on-primary hover:bg-secondary px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+                >
+                  Sign In to Dashboard
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('dashboard')}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-surface border border-outline-variant hover:bg-surface-container text-on-surface px-4 py-2.5 rounded-lg text-xs font-semibold transition-colors"
+                >
+                  <PlayCircle className="w-4 h-4 text-primary" />
+                  <span>Open Demo Store Directly</span>
+                </button>
+              </div>
             </form>
           )}
 

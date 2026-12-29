@@ -26,19 +26,20 @@ interface NavItem {
   route: AppRoute;
   label: string;
   shortLabel: string;
+  group: 'operations' | 'management';
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { route: 'dashboard', label: 'Overview', shortLabel: 'Overview', icon: LayoutDashboard },
-  { route: 'ai-assistant', label: 'AI Assistant', shortLabel: 'AI Chat', icon: Bot },
-  { route: 'sales', label: 'Sales & Transactions', shortLabel: 'Sales', icon: ReceiptText },
-  { route: 'inventory', label: 'Products & Inventory', shortLabel: 'Stock', icon: Package },
-  { route: 'expenses', label: 'Expenses', shortLabel: 'Expenses', icon: Banknote },
-  { route: 'customers', label: 'Customers & Orders', shortLabel: 'Customers', icon: Users },
-  { route: 'invoices', label: 'Invoices & Receipts', shortLabel: 'Invoices', icon: FileText },
-  { route: 'analytics', label: 'Business Analytics', shortLabel: 'Analytics', icon: BarChart3 },
-  { route: 'settings', label: 'Settings', shortLabel: 'Settings', icon: Settings },
+  { route: 'dashboard', label: 'Overview', shortLabel: 'Overview', group: 'operations', icon: LayoutDashboard },
+  { route: 'ai-assistant', label: 'AI Assistant', shortLabel: 'AI Chat', group: 'operations', icon: Bot },
+  { route: 'sales', label: 'Sales & Transactions', shortLabel: 'Sales', group: 'operations', icon: ReceiptText },
+  { route: 'inventory', label: 'Products & Inventory', shortLabel: 'Stock', group: 'operations', icon: Package },
+  { route: 'expenses', label: 'Expenses', shortLabel: 'Expenses', group: 'operations', icon: Banknote },
+  { route: 'customers', label: 'Customers & Orders', shortLabel: 'Customers', group: 'management', icon: Users },
+  { route: 'invoices', label: 'Invoices & Receipts', shortLabel: 'Invoices', group: 'management', icon: FileText },
+  { route: 'analytics', label: 'Business Analytics', shortLabel: 'Analytics', group: 'management', icon: BarChart3 },
+  { route: 'settings', label: 'Settings', shortLabel: 'Settings', group: 'management', icon: Settings },
 ];
 
 const ROUTE_TITLES: Partial<Record<AppRoute, string>> = {
@@ -74,6 +75,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const notifRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -87,6 +89,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         setProfileOpen(false);
         setSearchFocused(false);
         setMoreMenuOpen(false);
+        return;
+      }
+      if (
+        e.key === '/' &&
+        !(e.target instanceof HTMLInputElement) &&
+        !(e.target instanceof HTMLTextAreaElement) &&
+        !(e.target instanceof HTMLSelectElement)
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setSearchFocused(true);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -165,7 +178,47 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ? data.profile.businessName.replace('Provision ', '')
       : data.profile.businessName;
   const planMeta = PLAN_DETAILS[data.profile.plan];
+  const lowAlertCount = lowStockProducts.length + outOfStockProducts.length;
   const isMoreActive = ['expenses', 'customers', 'invoices', 'analytics', 'settings'].includes(route);
+
+  const renderSidebarGroup = (group: 'operations' | 'management', heading: string) => {
+    const items = NAV_ITEMS.filter((item) => item.group === group);
+    return (
+      <div className="flex flex-col gap-1">
+        <p className="px-3 text-[11px] font-semibold text-on-surface-variant mb-0.5">{heading}</p>
+        {items.map((item) => {
+          const Icon = item.icon;
+          const active = route === item.route;
+          return (
+            <button
+              key={item.route}
+              type="button"
+              onClick={() => navigate(item.route)}
+              aria-current={active ? 'page' : undefined}
+              className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 text-left ${
+                active
+                  ? 'bg-primary-container text-on-primary-container font-semibold ring-1 ring-primary/20'
+                  : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-primary' : ''}`} />
+                <span className="truncate">{item.label}</span>
+              </span>
+              {item.route === 'inventory' && lowAlertCount > 0 && (
+                <span
+                  className="text-xs font-mono font-semibold text-on-warning-container tabular-nums shrink-0"
+                  title={`${lowAlertCount} stock alerts`}
+                >
+                  {lowAlertCount}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen flex bg-background text-on-surface">
@@ -190,27 +243,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </button>
 
-          <nav className="flex flex-col gap-1" aria-label="Sidebar navigation">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active = route === item.route;
-              return (
-                <button
-                  key={item.route}
-                  type="button"
-                  onClick={() => navigate(item.route)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 text-left ${
-                    active
-                      ? 'bg-primary-container text-on-primary-container font-semibold'
-                      : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                </button>
-              );
-            })}
+          <nav className="flex flex-col gap-5" aria-label="Sidebar navigation">
+            {renderSidebarGroup('operations', 'Operations')}
+            {renderSidebarGroup('management', 'Management')}
           </nav>
         </div>
 
@@ -253,7 +288,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Workspace */}
       <div className="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
         {/* Top Navigation Bar */}
-        <header className="h-16 bg-surface border-b border-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="h-16 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -286,14 +321,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div ref={searchRef} className="hidden md:block relative w-60 lg:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant pointer-events-none" />
               <input
+                ref={searchInputRef}
                 type="search"
                 aria-label="Search sales and products"
                 value={globalSearch}
                 onFocus={() => setSearchFocused(true)}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder="Search sales, products..."
-                className="w-full rounded-lg border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                className="w-full rounded-lg border border-outline-variant bg-surface-container-low pl-9 pr-8 py-1.5 text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
+              {!globalSearch && !searchFocused && (
+                <kbd
+                  aria-hidden="true"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-on-surface-variant border border-outline-variant bg-surface px-1.5 py-0.5 rounded pointer-events-none"
+                >
+                  /
+                </kbd>
+              )}
               {searchFocused && globalSearch.trim().length > 0 && (
                 <div className="absolute right-0 mt-2 w-80 rounded-xl border border-outline-variant bg-surface shadow-lg p-2 z-40">
                   {searchResults.products.length === 0 && searchResults.sales.length === 0 ? (

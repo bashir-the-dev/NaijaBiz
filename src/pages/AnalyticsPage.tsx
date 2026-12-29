@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { KpiCard, PageHeader, SELECT_CLASS } from '../components/ui';
+import { KpiCard, PageHeader } from '../components/ui';
 import { BASELINE_TODAY_EXPENSES, BASELINE_TODAY_SALES, INITIAL_WEEKLY_ANALYTICS } from '../data/seed';
 import { useStore } from '../context/StoreContext';
 import { formatNaira } from '../utils/format';
@@ -65,16 +65,26 @@ export function AnalyticsPage() {
         title="Business Analytics"
         subtitle="Monthly revenue trends, profit estimates, and inventory valuation."
         actions={
-          <select
+          <div
+            className="inline-flex items-center gap-1 p-1 bg-surface-container rounded-lg border border-outline-variant"
+            role="group"
             aria-label="Analytics period"
-            value={period}
-            onChange={(e) => setPeriod(e.target.value as PeriodKey)}
-            className={`${SELECT_CLASS} font-medium`}
           >
-            <option value="December 2026">December 2026</option>
-            <option value="Last 30 Days">Last 30 Days</option>
-            <option value="Q4 2026">Q4 2026</option>
-          </select>
+            {(['December 2026', 'Last 30 Days', 'Q4 2026'] as PeriodKey[]).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPeriod(p)}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors ${
+                  period === p
+                    ? 'bg-surface text-on-surface shadow-sm'
+                    : 'text-on-surface-variant hover:text-on-surface'
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
         }
       />
 
@@ -148,12 +158,30 @@ export function AnalyticsPage() {
                   width={56}
                 />
                 <Tooltip
-                  formatter={(value) => formatNaira(Number(value))}
-                  contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '10px',
-                    fontSize: '12px',
+                  content={({ active, payload, label }) => {
+                    if (!active || !payload || payload.length === 0) return null;
+                    const revVal = Number(payload.find((p) => p.dataKey === 'revenue')?.value ?? 0);
+                    const profVal = Number(payload.find((p) => p.dataKey === 'profit')?.value ?? 0);
+                    const marginPct = revVal > 0 ? Math.round((profVal / revVal) * 100) : 0;
+                    return (
+                      <div className="bg-surface border border-outline-variant rounded-xl px-3.5 py-2.5 shadow-md text-xs flex flex-col gap-1">
+                        <p className="font-semibold text-on-surface">{label}</p>
+                        <div className="flex justify-between gap-4 tabular-nums">
+                          <span className="text-on-surface-variant">Revenue</span>
+                          <span className="font-semibold text-primary">{formatNaira(revVal)}</span>
+                        </div>
+                        <div className="flex justify-between gap-4 tabular-nums">
+                          <span className="text-on-surface-variant">Profit Est.</span>
+                          <span className="font-semibold text-on-success-container">
+                            {formatNaira(profVal)}
+                          </span>
+                        </div>
+                        <div className="flex justify-between gap-4 tabular-nums pt-1 border-t border-outline-variant">
+                          <span className="text-on-surface-variant">Est. Margin</span>
+                          <span className="font-bold text-on-surface">{marginPct}%</span>
+                        </div>
+                      </div>
+                    );
                   }}
                 />
                 <Bar dataKey="revenue" name="Revenue" fill="#087443" radius={[6, 6, 0, 0]} />
